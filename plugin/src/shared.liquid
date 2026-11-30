@@ -216,14 +216,6 @@ Empty all the small bins
     bottom: 0;
   }
 
-  .trmnl .year--bottom {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 8px;
-    height: 14px;
-  }
-
   .trmnl .year--side {
     position: absolute;
     right: 4px;
@@ -243,20 +235,13 @@ Empty all the small bins
     flex: none;
   }
 
-  .trmnl .layout--year {
-    position: relative;
-  }
-
-  .trmnl .layout--year-bottom {
-    padding-bottom: 30px;
-  }
-
   .trmnl .layout--year-side {
+    position: relative;
     padding-right: 28px;
   }
 </style>
 
-<div class="layout layout--col layout--left {{ gap }}{% if bar != "title" %} layout--year layout--year-{{ bar }}{% endif %}">
+<div class="layout layout--col layout--left {{ gap }}{% if bar == "side" %} layout--year-side{% endif %}">
   {% if show != "daily" %}
   <div class="flex flex--col flex--left gap--small">
     <span class="label label--inverted">This week</span>
@@ -273,7 +258,6 @@ Empty all the small bins
     {% if daily[1] %}<span class="{{ hint }}">{{ daily[1] }}</span>{% endif %}
   </div>
   {% endif %}
-  {% if bar == "bottom" %}<div class="year year--bottom"><div class="year__fill" style="width: {{ year_percent }}%; height: 100%"></div></div>{% endif %}
   {% if bar == "side" %}<div class="year year--side"><div class="year__fill" style="width: 100%; height: {{ year_percent }}%"></div></div>{% endif %}
 </div>
 

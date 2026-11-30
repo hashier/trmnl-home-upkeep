@@ -18,8 +18,8 @@
 - The daily list has 122 jobs that each come three times, instead of 365 different ones. Offered,
   and the list was then written that way; more can be added if wanted.
 - No job that samples "one" of many things ("check one cable").
-- The bar fills left to right on full and the horizontal ones, bottom to top on half vertical. On
-  half horizontal and quadrant it sits in the title bar, because the content has no room for it.
+- The year's bar sits in the title bar next to the week number, which explains it. Only half
+  vertical has it at the right edge, filling bottom to top.
 
 ## Traps
 
