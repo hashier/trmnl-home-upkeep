@@ -1,0 +1,6 @@
+---
+watch:
+  - src
+custom_fields:
+  show: both
+  hemisphere: north

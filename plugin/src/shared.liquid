@@ -1,0 +1,285 @@
+{% template jobs_weekly_en %}
+Sort the medicine cabinet: hand in what has expired
+Test a backup: restore one file and open it
+Clean the washing machine: drawer, door seal, filter
+Vacuum under the sofa: and behind it
+Descale the kettle: and the coffee maker
+Check expiry dates: passports, cards, insurance
+Clean the stove fan filter: degrease and dry it
+Wash pillows and duvets: check the labels first
+Clear out under the sink: look for leaks
+Clean the dishwasher: filter, spray arms, seals
+Wipe the skirting boards: and the door frames
+Test every smoke alarm: check their age too
+Clean the windows: inside and out
+Wash the curtains: or dust the blinds
+Clean the window tracks: frames and seals too
+Wash the winter gear: then put it away dry
+Sort the shoes: clean, repair, give away
+Descale the shower head: and the taps
+Clean the front door: handle, bell and doormat
+Vacuum the mattress: then turn or rotate it
+Defrost the freezer: list what's in it
+Clean the air vents: bathroom fan too
+Check the first aid kit: replace what's missing
+Clean the oven: door glass and trays
+Wash the outdoor furniture: and tighten the screws
+Review your subscriptions: cancel one
+Clean the fridge: shelves, drawers, door seals
+Find the main water valve: show everyone at home
+Wash the bins: inside and out
+Clean the drains: shower, bath, washbasin
+Dust up high: wardrobes, cabinets, lamps
+Label the fuse box: check every circuit is named
+Update your devices: router, TV, smart plugs
+Wash the shower curtain: or clean the screen and seals
+Sort the pantry: oldest food to the front
+Wash the pet's bed: and check the chip's contact details
+Check the fire extinguisher: pressure, date, access
+Hunt for draughts: windows and doors
+Dust the radiators: or heaters, before you need them
+Check the car kit: ice scraper, warning triangle, vest, first aid
+Sharpen the kitchen knives: or have it done
+Clean the vacuum cleaner: filter, brush, hose
+Get the outside ready for winter: drain the tap, clear the gutters
+Oil the squeaks: hinges and locks
+Film your home: every room, the outside, the roof (from the ground)
+Clean your desk: keyboard, screen, cables
+Clean behind the fridge: unplug it first
+Check the torches: batteries and power bank too
+Check the power strips: look for burn marks
+Check the bathroom seals: cracks and mould
+Give ten things away: clothes, books, toys
+Save the year's photos: copy them to a second place
+Catch up: do one you skipped
+{% endtemplate %}
+
+{% template jobs_daily_en %}
+Wipe the fridge handle
+Check the dates in the fridge
+Wipe the kitchen taps
+Wipe out the microwave
+Empty the toaster's crumb tray: unplug it first
+Replace the dish sponge
+Wipe the cutlery drawer
+Wipe the stove knobs
+Scrub the kitchen sink
+Wipe the kettle and the toaster
+Tidy the messiest kitchen drawer
+Match the lids to the food boxes
+Smell the spices: throw out what has no smell
+Wipe the bin lid
+Wash the vegetable drawer
+Wipe the cupboard handles
+Put out fresh tea towels
+Move old food to the front of the fridge
+Scrub the chopping boards
+Clear the worktop
+Wipe the bathroom mirror
+Scrub the washbasin
+Wash the toothbrush holder
+Wash the soap dish
+Pull the hair out of the shower drain
+Wipe the outside of the toilet
+Change the towels
+Clean the hairbrushes
+Check the toothbrushes: replace the worn ones
+Wipe the shower tiles
+Throw out empty bottles
+Put the bath mat in the wash
+Wipe the flush button and paper holder
+Check the sunscreen's date
+Listen for a running toilet
+Refill the toilet paper
+Wipe the remote controls
+Dust the TV
+Shake out the cushions
+Vacuum between the sofa cushions
+Dust the shelf you never touch
+Wipe the light switches
+Wipe the door handles
+Dust the plants' leaves
+Water the plants
+Dust the lampshades
+Clear the bedside table
+Vacuum under the bed
+Change the pillowcases
+Air the bedroom: windows wide open
+Shake out the duvet
+Wipe the window sills
+Clear the chair with the clothes
+Dust the picture frames
+Shake out the doormat
+Pair the loose socks
+Empty your coat pockets
+Wipe your shoes
+Remove the lint from a sweater you like
+Sew on that loose button
+Put away ten things
+Leave the washing machine door open
+Empty the vacuum cleaner
+Wash the cleaning cloths
+Treat that stain in the laundry
+Clear the key bowl
+Wipe the coat hooks
+Refill the hand soap
+Delete 20 photos you don't need
+Unsubscribe from three newsletters
+Delete apps you don't use
+Empty the downloads folder
+Clear the computer desktop
+Install the phone update
+Close old browser tabs
+Check your phone's storage
+Check which apps see your location
+Clean your phone and its charging port
+Wipe the keyboard
+Clean the computer screen
+Clean your earbuds
+Empty the email trash
+Check when your last backup ran
+Turn off one annoying notification
+Check your phone's emergency contact
+Charge the power bank
+File five papers
+Recycle the junk mail
+Check the latest bill
+Read your latest bank transactions
+Find your gift cards: check the dates
+Throw out old receipts
+Tidy your wallet
+Empty your bag
+Pack something you need to return
+Check next month's birthdays
+Book the appointment you put off
+Count the spare batteries
+Save the emergency numbers in your phone
+Clear the way to the front door
+Check the window locks
+Unplug the chargers nobody uses
+Check the candles: nothing above or close by
+Run the tap you rarely use
+Feel for drips under the sink
+Check who has your spare key
+Tighten the loose handles
+Check the table and chair legs
+Show someone the first aid kit
+Pick up litter by the front door
+Wash the pet bowls
+Brush the pet
+Take the rubbish out of the car
+Check the car's washer fluid
+Wipe the mailbox
+Sweep the doorstep or balcony
+Pull five weeds
+Put five things in a donation bag
+Take five things out of the junk drawer
+Wipe the charger cables
+Clean your glasses and sunglasses
+Empty all the small bins
+{% endtemplate %}
+
+{% template upkeep %}
+{%- assign show = trmnl.plugin_settings.custom_fields_values.show | default: "both" -%}
+{%- assign local = "now" | date: "%s" | plus: trmnl.user.utc_offset -%}
+{%- assign week = local | date: "%V" | plus: 0 -%}
+{%- assign job_week = week -%}
+{%- comment -%} South: half a year later, except 26 and 52, so "Save the year's photos" stays in December. Week 53 only exists in some years. {%- endcomment -%}
+{%- if trmnl.plugin_settings.custom_fields_values.hemisphere == "south" and week != 26 and week < 52 -%}
+  {%- if week < 26 -%}{%- assign job_week = week | plus: 26 -%}{%- else -%}{%- assign job_week = week | minus: 26 -%}{%- endif -%}
+{%- endif -%}
+{%- assign weekly_index = job_week | minus: 1 -%}
+{%- capture weekly_text -%}{% render "jobs_weekly_en" %}{%- endcapture -%}
+{%- assign weekly_jobs = weekly_text | strip | newline_to_br | split: "<br />" -%}
+{%- assign weekly = weekly_jobs[weekly_index] | strip | split: ": " -%}
+{%- capture daily_text -%}{% render "jobs_daily_en" %}{%- endcapture -%}
+{%- assign daily_jobs = daily_text | strip | newline_to_br | split: "<br />" -%}
+{%- comment -%} The list is sorted by room; steps of 45 mix the rooms. 45 and the 122 jobs share no factor, so each job comes round every 122 days, three times in 366 days. {%- endcomment -%}
+{%- assign daily_index = local | date: "%j" | minus: 1 | times: 45 | modulo: daily_jobs.size -%}
+{%- assign daily = daily_jobs[daily_index] | strip | split: ": " -%}
+{%- assign days_in_year = local | date: "%Y" | append: "-12-31" | date: "%j" -%}
+{%- assign year_percent = local | date: "%j" | times: 100.0 | divided_by: days_in_year | round -%}
+
+<style>
+  /* The framework's progress bar is horizontal only, so the year's bar is drawn here. Black on
+     white without greys, which a 1-bit screen would turn into dots */
+  .trmnl .year {
+    border: 2px solid black;
+    background: white;
+    position: relative;
+  }
+
+  .trmnl .year .year__fill {
+    background: black;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+  }
+
+  .trmnl .year--bottom {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    height: 14px;
+  }
+
+  .trmnl .year--side {
+    position: absolute;
+    right: 4px;
+    top: 8px;
+    bottom: 8px;
+    width: 14px;
+  }
+
+  .trmnl .year--title {
+    flex: 1;
+    height: 12px;
+    margin: 0 16px;
+  }
+
+  /* Without it the bar takes the week's place or leaves half the title bar empty */
+  .trmnl .year--title ~ .instance {
+    flex: none;
+  }
+
+  .trmnl .layout--year {
+    position: relative;
+  }
+
+  .trmnl .layout--year-bottom {
+    padding-bottom: 30px;
+  }
+
+  .trmnl .layout--year-side {
+    padding-right: 28px;
+  }
+</style>
+
+<div class="layout layout--col layout--left {{ gap }}{% if bar != "title" %} layout--year layout--year-{{ bar }}{% endif %}">
+  {% if show != "daily" %}
+  <div class="flex flex--col flex--left gap--small">
+    <span class="label label--inverted">This week</span>
+    <span class="{{ big }}">{{ weekly[0] }}</span>
+    <span class="{{ hint }}">{{ weekly[1] }}</span>
+  </div>
+  {% endif %}
+  {% if show == "both" %}<div class="divider"></div>{% endif %}
+  {% if show != "weekly" %}
+  {% if show == "daily" %}{% assign day_class = big %}{% else %}{% assign day_class = small %}{% endif %}
+  <div class="flex flex--col flex--left gap--small">
+    <span class="label {% if show == "daily" %}label--inverted{% else %}label--outline{% endif %}">Today, under 5 minutes</span>
+    <span class="{{ day_class }}">{{ daily[0] }}</span>
+    {% if daily[1] %}<span class="{{ hint }}">{{ daily[1] }}</span>{% endif %}
+  </div>
+  {% endif %}
+  {% if bar == "bottom" %}<div class="year year--bottom"><div class="year__fill" style="width: {{ year_percent }}%; height: 100%"></div></div>{% endif %}
+  {% if bar == "side" %}<div class="year year--side"><div class="year__fill" style="width: 100%; height: {{ year_percent }}%"></div></div>{% endif %}
+</div>
+
+<div class="title_bar">
+  <span class="title">Home Upkeep</span>
+  {% if bar == "title" %}<div class="year year--title"><div class="year__fill" style="width: {{ year_percent }}%; height: 100%"></div></div>{% endif %}
+  <span class="instance">Week {{ week }}</span>
+</div>
+{% endtemplate %}

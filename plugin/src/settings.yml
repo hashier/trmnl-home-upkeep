@@ -1,0 +1,26 @@
+---
+strategy: static
+no_screen_padding: 'no'
+dark_mode: 'no'
+static_data: '{"list":1}'
+framework_version: 3.4.7
+refresh_interval: 60
+name: Home Upkeep
+custom_fields:
+- keyname: show
+  field_type: select
+  name: Show
+  description: The big job of the week, the small job of the day, or both.
+  options:
+  - Both: both
+  - Weekly: weekly
+  - "Daily, under 5 minutes": daily
+  default: both
+- keyname: hemisphere
+  field_type: select
+  name: Hemisphere
+  description: Shifts the weekly jobs by half a year south of the equator, so they fit the season.
+  options:
+  - Northern: north
+  - Southern: south
+  default: north
