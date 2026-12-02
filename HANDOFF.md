@@ -1,11 +1,12 @@
-# Handoff, 2026-11-30
+# Handoff, 2026-12-02
 
 ## State
 
-- Board and both job lists are done. Rendered locally with framework 3.4.7 in 1-bit, 800x480, on
-  all four layouts. Not looked at on TRMNL's own renderer or a device yet.
-- Uploaded to TRMNL as the private plugin "Home Upkeep", id 555888. It is in no playlist.
-- The GitHub repo is private. GitHub Sync is not connected.
+- Board and both job lists are done. All four layouts were rendered locally with framework 3.4.7
+  on the screens that `testing/render.sh` knows, with the longest lines.
+- Uploaded to TRMNL as the private plugin "Home Upkeep", id 555888, and checked on TRMNL's own
+  renderer: all four layouts on the OG, full on the X. It is in no playlist.
+- The GitHub repo is public. GitHub Sync is not connected.
 
 ## Decided
 
@@ -25,6 +26,19 @@
 
 - Week 43 with a daily job that has small text is the tightest full layout. Render
   `testing/render.sh /tmp/x 2026-10-22 both north 4` after changing sizes or gaps.
+- Week 45 has the longest small text, daily job 17 the longest headline. Together they are the
+  tightest quadrant: `SCREEN=wide testing/render.sh /tmp/x 2026-11-05 both north 17`.
+- The sizes fit the longest jobs on 800x480 and the TRMNL X. On smaller screens a script in
+  `shared.liquid` steps the text down until it fits, then hides the small texts, then the labels.
+  It runs on the framework's `trmnl:terminalize:stats` event, which fires just before
+  `TRMNL_PLUGINS_READY`, so the screenshot waits for it. On the OG it only acts in the tightest
+  quadrants, such as week 45 with daily job 17, where the daily headline drops to 16px.
+- When two texts are the same size, the later one shrinks first, so the weekly job never ends
+  up smaller than the daily one.
+- The fit script measures before web fonts are confirmed loaded, like the Ruter plugin's script.
+  Not seen to go wrong, but a first render with a fallback font could shrink too much.
+- A portrait quadrant is too narrow for the year's bar on small screens, so it is hidden there.
+- Too small even with the script: the Playdate's quadrant (about 200x120) cuts the daily job off.
 - Text that is not left-aligned starts on half pixels and turns bold at random on 1-bit.
 - TRMNL warns about the `<style>` block. It is needed: the framework has no vertical bar.
 - The texts come from general knowledge, nothing was checked against a source.

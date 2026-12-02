@@ -2,7 +2,6 @@
 
 ## Next
 
-- Look at the private plugin (555888) on the device and on TRMNL's plugin page.
 - Check that the job changes after midnight. TRMNL has to redraw a plugin that polls nothing,
   and `refresh_interval` is 60 minutes.
 - Read all 122 daily jobs and drop the ones that are not good. No job may check or clean "one"
@@ -11,10 +10,10 @@
 
 ## Before publishing as a recipe
 
-- Choose a license and make the repo public.
-- Add an icon, a description, an "About This Plugin" field and a screenshot.
-- Check other screens: TRMNL X, 2-bit and 4-bit, portrait.
-- Fix the small hint text on half horizontal and quadrant, it is hard to read from a distance.
+- Upload `img/icon.png` as the plugin's icon.
+- Put the plugin in a playlist: TRMNL takes the recipe's preview from its latest full screen.
+- Run "Ask trmy" on the plugin page. It checks every layout, screen and select option before a
+  person at TRMNL does.
 
 ## Ideas
 

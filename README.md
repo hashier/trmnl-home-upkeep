@@ -4,6 +4,8 @@ A [TRMNL](https://trmnl.com) plugin with the small jobs at home that everyone fo
 bigger job a week and one a day that takes under 5 minutes. A bar shows how much of the year
 has passed.
 
+![The plugin on the 800x480 TRMNL screen](img/screen.png)
+
 The date picks the job, so there is no server and nothing to tick off. A missed job comes round
 again.
 
@@ -31,4 +33,9 @@ A line is `headline: small text`, and the small text is optional.
 ```bash
 testing/render.sh /tmp/board 2026-11-30              # all four layouts
 testing/render.sh /tmp/board2 2026-12-23 weekly south
+SCREEN=x testing/render.sh /tmp/board3 2026-11-30    # TRMNL X, the script lists the others
 ```
+
+## License
+
+MIT, see [LICENSE](LICENSE).
