@@ -233,6 +233,7 @@ Empty all the small bins
   /* Without it the bar takes the week's place or leaves half the title bar empty */
   .trmnl .year--title ~ .instance {
     flex: none;
+    margin-left: auto;
   }
 
   .trmnl .layout--year-side {
@@ -241,21 +242,81 @@ Empty all the small bins
   }
 </style>
 
-<div class="layout layout--col layout--left {{ gap }}{% if bar == "side" %} layout--year-side{% endif %}">
+<script>
+  // The sizes each layout passes in fit the longest jobs on 800x480 and the TRMNL X. Screens with
+  // less room (shorter BYOD screens, mashups on small devices) step the text down here instead, one
+  // framework size at a time, biggest text first. Only when nothing can shrink further are the
+  // small texts hidden, and then the labels. The framework fires trmnl:terminalize:stats when its
+  // layout is done, just before it sets TRMNL_PLUGINS_READY, so the screenshot waits for this.
+  (function () {
+    var SIZES = ["value value--xlarge", "value value--large", "value", "title title--xxlarge", "title title--xlarge",
+      "title title--large", "title", "title title--small"];
+    // Smaller than this is hard to read from across a room
+    var MIN_PX = 16;
+
+    function px(el) { return parseFloat(getComputedStyle(el).fontSize); }
+
+    // The px of every size on this screen, biggest first; the same px only once
+    function ladder(layout) {
+      var probe = document.createElement("span");
+      probe.style.position = "absolute";
+      probe.style.visibility = "hidden";
+      probe.textContent = "x";
+      layout.appendChild(probe);
+      var steps = SIZES.map(function (classes) {
+        probe.className = classes;
+        return { classes: classes, px: px(probe) };
+      });
+      probe.remove();
+      steps.sort(function (a, b) { return b.px - a.px; });
+      return steps.filter(function (step, i) { return step.px >= MIN_PX && (i === 0 || step.px < steps[i - 1].px); });
+    }
+
+    function fit(layout) {
+      var overflows = function () { return layout.scrollHeight > layout.clientHeight + 1; };
+      if (!overflows()) return;
+      var steps = ladder(layout);
+      var texts = Array.from(layout.querySelectorAll("[data-fit]"));
+      while (overflows()) {
+        var shrinkable = texts
+          .filter(function (el) { return el.style.display !== "none"; })
+          .map(function (el, i) { return { el: el, i: i, next: steps.find(function (step) { return step.px < px(el); }) }; })
+          .filter(function (t) { return t.next; })
+          // Of two texts the same size the later one shrinks, so the weekly job is never the smaller
+          .sort(function (a, b) { return px(b.el) - px(a.el) || b.i - a.i; });
+        if (shrinkable.length) {
+          shrinkable[0].el.className = shrinkable[0].next.classes;
+          continue;
+        }
+        var group = ["hint", "label"].map(function (kind) {
+          return texts.filter(function (el) { return el.dataset.fit === kind && el.style.display !== "none"; });
+        }).find(function (els) { return els.length; });
+        if (!group) return;
+        group.forEach(function (el) { el.style.display = "none"; });
+      }
+    }
+
+    window.addEventListener("trmnl:terminalize:stats", function () {
+      document.querySelectorAll(".layout[data-fit-layout]").forEach(fit);
+    });
+  })();
+</script>
+
+<div class="layout layout--col layout--left {{ gap }}{% if bar == "side" %} layout--year-side{% endif %}" data-fit-layout>
   {% if show != "daily" %}
-  <div class="flex flex--col flex--left gap--small">
-    <span class="label label--inverted">This week</span>
-    <span class="{{ big }}">{{ weekly[0] }}</span>
-    <span class="{{ hint }}">{{ weekly[1] }}</span>
+  <div class="flex flex--col flex--left {{ inner }}">
+    <span class="label {{ label }} label--inverted" data-fit="label">This week</span>
+    <span class="{{ big }}" data-fit="text">{{ weekly[0] }}</span>
+    <span class="{{ hint }}" data-fit="hint">{{ weekly[1] }}</span>
   </div>
   {% endif %}
   {% if show == "both" %}<div class="divider"></div>{% endif %}
   {% if show != "weekly" %}
   {% if show == "daily" %}{% assign day_class = big %}{% else %}{% assign day_class = small %}{% endif %}
-  <div class="flex flex--col flex--left gap--small">
-    <span class="label {% if show == "daily" %}label--inverted{% else %}label--outline{% endif %}">Today, under 5 minutes</span>
-    <span class="{{ day_class }}">{{ daily[0] }}</span>
-    {% if daily[1] %}<span class="{{ hint }}">{{ daily[1] }}</span>{% endif %}
+  <div class="flex flex--col flex--left {{ inner }}">
+    <span class="label {{ label }} {% if show == "daily" %}label--inverted{% else %}label--outline{% endif %}" data-fit="label">Today, under 5 minutes</span>
+    <span class="{{ day_class }}" data-fit="text">{{ daily[0] }}</span>
+    {% if daily[1] %}<span class="{{ hint }}" data-fit="hint">{{ daily[1] }}</span>{% endif %}
   </div>
   {% endif %}
   {% if bar == "side" %}<div class="year year--side"><div class="year__fill" style="width: 100%; height: {{ year_percent }}%"></div></div>{% endif %}
@@ -263,7 +324,7 @@ Empty all the small bins
 
 <div class="title_bar">
   <span class="title">Home Upkeep</span>
-  {% if bar == "title" %}<div class="year year--title"><div class="year__fill" style="width: {{ year_percent }}%; height: 100%"></div></div>{% endif %}
+  {% if bar == "title" %}<div class="year year--title {{ bar_class }}"><div class="year__fill" style="width: {{ year_percent }}%; height: 100%"></div></div>{% endif %}
   <span class="instance">Week {{ week }}</span>
 </div>
 {% endtemplate %}
