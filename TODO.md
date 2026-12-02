@@ -9,7 +9,6 @@
 
 ## Before publishing as a recipe
 
-- Upload `img/icon.png` as the plugin's icon.
 - Put the plugin in a playlist: TRMNL takes the recipe's preview from its latest full screen.
 - Submit. "Ask trmy" found nothing left on 2026-12-02.
 
