@@ -6,7 +6,10 @@
   on the screens that `testing/render.sh` knows, with the longest lines.
 - Uploaded to TRMNL as the private plugin "Home Upkeep", id 555888, and checked on TRMNL's own
   renderer: all four layouts on the OG, full on the X. It is in no playlist.
-- The GitHub repo is public. GitHub Sync is not connected.
+- The GitHub repo is public. GitHub Sync is connected and commits every save on TRMNL
+  ("Updated from TRMNL"), so pull before pushing. A push does not reach TRMNL: upload the files.
+- "Ask trmy" passed after its two points were applied: `lg:portrait:` sizes on the X and
+  `lg:label--large` labels.
 
 ## Decided
 

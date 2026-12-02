@@ -6,14 +6,12 @@
   and `refresh_interval` is 60 minutes.
 - Read all 122 daily jobs and drop the ones that are not good. No job may check or clean "one"
   of many things: people pick the one they touch every day anyway.
-- Connect GitHub Sync to the plugin, with `plugin` as the folder. TRMNL then commits every save.
 
 ## Before publishing as a recipe
 
 - Upload `img/icon.png` as the plugin's icon.
 - Put the plugin in a playlist: TRMNL takes the recipe's preview from its latest full screen.
-- Run "Ask trmy" on the plugin page. It checks every layout, screen and select option before a
-  person at TRMNL does.
+- Submit. "Ask trmy" found nothing left on 2026-12-02.
 
 ## Ideas
 
