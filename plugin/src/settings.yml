@@ -3,24 +3,22 @@ strategy: static
 no_screen_padding: 'no'
 dark_mode: 'no'
 static_data: '{"list":1}'
+polling_verb: get
 framework_version: 3.4.7
-refresh_interval: 60
-name: Home Upkeep
-description: Small jobs at home everyone forgets
+serverless_language: ''
+refresh_interval_floor: ''
+polling_url: ''
+polling_headers: ''
+polling_body: ''
+id: 555888
+oauth_enabled: 'false'
+oauth_pkce_enabled: 'no'
 custom_fields:
 - keyname: bio
   field_type: author_bio
   name: About This Plugin
   category: life,productivity
-  description: >-
-    Home Upkeep shows the small jobs at home that everyone forgets, like cleaning the dishwasher
-    filter, testing the smoke alarms or checking when your passport expires. Every week brings one
-    bigger job, placed in the season it belongs to, and every day brings one that takes under five
-    minutes. The weekly list has 52 jobs and the daily list has 122, and each daily job comes round
-    three times a year. There is no account and nothing to tick off: the date
-    picks the job, and a job you missed comes round again. A bar shows how much of the year has
-    passed. Show both lists or only one, and pick your hemisphere so the seasons fit. The source
-    code is on GitHub, where you can report bugs and suggest jobs.
+  description: 'Home Upkeep shows the small jobs at home that everyone forgets, like cleaning the dishwasher filter, testing the smoke alarms or checking when your passport expires. Every week brings one bigger job, placed in the season it belongs to, and every day brings one that takes under five minutes. The weekly list has 52 jobs and the daily list has 122, and each daily job comes round three times a year. There is no account and nothing to tick off: the date picks the job, and a job you missed comes round again. A bar shows how much of the year has passed. Show both lists or only one, and pick your hemisphere so the seasons fit. The source code is on GitHub, where you can report bugs and suggest jobs.'
   github_url: https://github.com/hashier/trmnl-home-upkeep
 - keyname: show
   field_type: select
@@ -29,7 +27,7 @@ custom_fields:
   options:
   - Both: both
   - Weekly: weekly
-  - "Daily, under 5 minutes": daily
+  - Daily, under 5 minutes: daily
   default: both
 - keyname: hemisphere
   field_type: select
@@ -39,3 +37,6 @@ custom_fields:
   - Northern: north
   - Southern: south
   default: north
+name: Home Upkeep
+description: Small jobs at home everyone forgets
+refresh_interval: 60
