@@ -39,4 +39,4 @@ custom_fields:
   default: north
 name: Home Upkeep
 description: Small jobs at home everyone forgets
-refresh_interval: 60
+refresh_interval: 720
