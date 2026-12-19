@@ -197,6 +197,15 @@ Empty all the small bins
 {%- comment -%} The list is sorted by room; steps of 45 mix the rooms. 45 and the 122 jobs share no factor, so each job comes round every 122 days, three times in 366 days. {%- endcomment -%}
 {%- assign daily_index = local | date: "%j" | minus: 1 | times: 45 | modulo: daily_jobs.size -%}
 {%- assign daily = daily_jobs[daily_index] | strip | split: ": " -%}
+{%- comment -%} The sizes fit the longest headlines; most are shorter than 25 characters and get bigger "_short" sizes on screens with room. {%- endcomment -%}
+{%- assign big_short = big_short | default: big -%}
+{%- assign small_short = small_short | default: small -%}
+{%- if weekly[0].size < 25 -%}{%- assign week_class = big_short -%}{%- else -%}{%- assign week_class = big -%}{%- endif -%}
+{%- if show == "daily" -%}
+  {%- if daily[0].size < 25 -%}{%- assign day_class = big_short -%}{%- else -%}{%- assign day_class = big -%}{%- endif -%}
+{%- else -%}
+  {%- if daily[0].size < 25 -%}{%- assign day_class = small_short -%}{%- else -%}{%- assign day_class = small -%}{%- endif -%}
+{%- endif -%}
 {%- assign days_in_year = local | date: "%Y" | append: "-12-31" | date: "%j" -%}
 {%- assign year_percent = local | date: "%j" | times: 100.0 | divided_by: days_in_year | round -%}
 
@@ -249,21 +258,28 @@ Empty all the small bins
   // small texts hidden, and then the labels. The framework fires trmnl:terminalize:stats when its
   // layout is done, just before it sets TRMNL_PLUGINS_READY, so the screenshot waits for this.
   (function () {
-    var SIZES = ["value value--xlarge", "value value--large", "value", "title title--xxlarge", "title title--xlarge",
-      "title title--large", "title", "title title--small"];
+    // A text keeps its type when it shrinks: mixing value and title sizes on one element breaks the
+    // framework's own fitting and clamping
+    var SIZES = {
+      value: ["value value--xxxlarge", "value value--xxlarge", "value value--xlarge", "value value--large", "value",
+        "value value--small", "value value--xsmall", "value value--xxsmall"],
+      title: ["title title--xxlarge", "title title--xlarge", "title title--large", "title", "title title--small"]
+    };
     // Smaller than this is hard to read from across a room
     var MIN_PX = 16;
 
     function px(el) { return parseFloat(getComputedStyle(el).fontSize); }
 
-    // The px of every size on this screen, biggest first; the same px only once
-    function ladder(layout) {
+    function type(el) { return el.classList.contains("value") ? "value" : "title"; }
+
+    // The px of every size of one type on this screen, biggest first; the same px only once
+    function ladder(layout, kind) {
       var probe = document.createElement("span");
       probe.style.position = "absolute";
       probe.style.visibility = "hidden";
       probe.textContent = "x";
       layout.appendChild(probe);
-      var steps = SIZES.map(function (classes) {
+      var steps = SIZES[kind].map(function (classes) {
         probe.className = classes;
         return { classes: classes, px: px(probe) };
       });
@@ -275,12 +291,13 @@ Empty all the small bins
     function fit(layout) {
       var overflows = function () { return layout.scrollHeight > layout.clientHeight + 1; };
       if (!overflows()) return;
-      var steps = ladder(layout);
+      var steps = { value: ladder(layout, "value"), title: ladder(layout, "title") };
       var texts = Array.from(layout.querySelectorAll("[data-fit]"));
       while (overflows()) {
         var shrinkable = texts
-          .filter(function (el) { return el.style.display !== "none"; })
-          .map(function (el, i) { return { el: el, i: i, next: steps.find(function (step) { return step.px < px(el); }) }; })
+          // Labels are only hidden: a size class would replace their label class
+          .filter(function (el) { return el.style.display !== "none" && el.dataset.fit !== "label"; })
+          .map(function (el, i) { return { el: el, i: i, next: steps[type(el)].find(function (step) { return step.px < px(el); }) }; })
           .filter(function (t) { return t.next; })
           // Of two texts the same size the later one shrinks, so the weekly job is never the smaller
           .sort(function (a, b) { return px(b.el) - px(a.el) || b.i - a.i; });
@@ -306,13 +323,12 @@ Empty all the small bins
   {% if show != "daily" %}
   <div class="flex flex--col flex--left {{ inner }}">
     <span class="label {{ label }} label--inverted" data-fit="label">This week</span>
-    <span class="{{ big }}" data-fit="text">{{ weekly[0] }}</span>
+    <span class="{{ week_class }}" data-fit="text">{{ weekly[0] }}</span>
     <span class="{{ hint }}" data-fit="hint">{{ weekly[1] }}</span>
   </div>
   {% endif %}
   {% if show == "both" %}<div class="divider"></div>{% endif %}
   {% if show != "weekly" %}
-  {% if show == "daily" %}{% assign day_class = big %}{% else %}{% assign day_class = small %}{% endif %}
   <div class="flex flex--col flex--left {{ inner }}">
     <span class="label {{ label }} {% if show == "daily" %}label--inverted{% else %}label--outline{% endif %}" data-fit="label">Today, under 5 minutes</span>
     <span class="{{ day_class }}" data-fit="text">{{ daily[0] }}</span>

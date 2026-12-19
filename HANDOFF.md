@@ -10,6 +10,9 @@
   ("Updated from TRMNL"), so pull before pushing. A push does not reach TRMNL: upload the files.
 - "Ask trmy" passed after its two points were applied: `lg:portrait:` sizes on the X and
   `lg:label--large` labels.
+- TRMNL's human review asked for one type per text, bigger text and labels on the X, and
+  optionally a size by length. All three are done (labels `lg:label--xlarge`, `xxlarge` on
+  full), rendered locally, not yet uploaded.
 
 ## Decided
 
@@ -38,6 +41,15 @@
   quadrants, such as week 45 with daily job 17, where the daily headline drops to 16px.
 - When two texts are the same size, the later one shrinks first, so the weekly job never ends
   up smaller than the daily one.
+- Each text keeps one type on every screen: headlines use `value` sizes, small texts `title`
+  sizes. TRMNL's review asked for it, since mixed types break the framework's fitting and
+  clamping. The fit script also shrinks each text only within its own type.
+- Headlines under 25 characters (44 of the 53 weekly jobs) get the bigger `big_short` and
+  `small_short` sizes; the plain sizes fit the longest. On the X, week 11 with daily job 28 is
+  the tightest half horizontal: the fit script steps both headlines down once there.
+- The Kindle 2024 and the Palma look empty: TRMNL scales all text on them to 0.8
+  (`--device-ui-scale`), and the framework has no size prefix for only those two. Left as is on
+  purpose; growing text there in the fit script was the alternative.
 - The fit script measures before web fonts are confirmed loaded, like the Ruter plugin's script.
   Not seen to go wrong, but a first render with a fallback font could shrink too much.
 - A portrait quadrant is too narrow for the year's bar on small screens, so it is hidden there.
