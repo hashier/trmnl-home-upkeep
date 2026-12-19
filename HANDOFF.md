@@ -50,6 +50,8 @@
 - The Kindle 2024 and the Palma look empty: TRMNL scales all text on them to 0.8
   (`--device-ui-scale`), and the framework has no size prefix for only those two. Left as is on
   purpose; growing text there in the fit script was the alternative.
+- The fit script checks width as well as height: "extinguisher" (week 37) is one word wider than
+  half vertical on portrait screens and was cut off before.
 - The fit script measures before web fonts are confirmed loaded, like the Ruter plugin's script.
   Not seen to go wrong, but a first render with a fallback font could shrink too much.
 - A portrait quadrant is too narrow for the year's bar on small screens, so it is hidden there.

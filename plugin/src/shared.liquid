@@ -289,7 +289,11 @@ Empty all the small bins
     }
 
     function fit(layout) {
-      var overflows = function () { return layout.scrollHeight > layout.clientHeight + 1; };
+      // Width too: one long word ("extinguisher") can be wider than a narrow column, and a word
+      // does not wrap
+      var overflows = function () {
+        return layout.scrollHeight > layout.clientHeight + 1 || layout.scrollWidth > layout.clientWidth + 1;
+      };
       if (!overflows()) return;
       var steps = { value: ladder(layout, "value"), title: ladder(layout, "title") };
       var texts = Array.from(layout.querySelectorAll("[data-fit]"));
