@@ -52,6 +52,9 @@
   purpose; growing text there in the fit script was the alternative.
 - The fit script checks width as well as height: "extinguisher" (week 37) is one word wider than
   half vertical on portrait screens and was cut off before.
+- A headline never shrinks to its small text's size or below; the small text shrinks first.
+  Without it, the Inkplate 5.2 (`SCREEN=short`, large class at 1x) showed week 11's small text
+  bigger than its headline in half horizontal.
 - The fit script measures before web fonts are confirmed loaded, like the Ruter plugin's script.
   Not seen to go wrong, but a first render with a fallback font could shrink too much.
 - A portrait quadrant is too narrow for the year's bar on small screens, so it is hidden there.

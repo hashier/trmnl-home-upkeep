@@ -306,7 +306,13 @@ Empty all the small bins
           // Of two texts the same size the later one shrinks, so the weekly job is never the smaller
           .sort(function (a, b) { return px(b.el) - px(a.el) || b.i - a.i; });
         if (shrinkable.length) {
-          shrinkable[0].el.className = shrinkable[0].next.classes;
+          // A headline never shrinks to its small text's size or below, or the small text would
+          // read as the headline: the small text shrinks first then
+          var first = shrinkable[0];
+          var hint = first.el.nextElementSibling;
+          var hintStep = shrinkable.find(function (t) { return t.el === hint && t.el.dataset.fit === "hint"; });
+          var pick = first.el.dataset.fit === "text" && hintStep && first.next.px <= px(hint) ? hintStep : first;
+          pick.el.className = pick.next.classes;
           continue;
         }
         var group = ["hint", "label"].map(function (kind) {
