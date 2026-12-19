@@ -7,7 +7,8 @@
 - Uploaded to TRMNL as the private plugin "Home Upkeep", id 555888, and checked on TRMNL's own
   renderer: all four layouts on the OG, full on the X. It is in no playlist.
 - The GitHub repo is public. GitHub Sync is connected and commits every save on TRMNL
-  ("Updated from TRMNL"), so pull before pushing. A push does not reach TRMNL: upload the files.
+  ("Updated from TRMNL"), so pull before pushing. It works both ways: a push reaches TRMNL once a
+  sync is started there.
 - "Ask trmy" passed after its two points were applied: `lg:portrait:` sizes on the X and
   `lg:label--large` labels.
 - TRMNL's human review asked for one type per text, bigger text and labels on the X, and
