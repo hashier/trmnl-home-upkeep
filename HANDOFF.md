@@ -13,7 +13,8 @@
   `lg:label--large` labels.
 - TRMNL's human review asked for one type per text, bigger text and labels on the X, and
   optionally a size by length. All three are done (labels `lg:label--xlarge`, `xxlarge` on
-  full), rendered locally, not yet uploaded.
+  full), synced to TRMNL and checked there in all four layouts on the OG and the X. The reply
+  asking for a second review went in the review ticket's mail thread.
 
 ## Decided
 
